@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+Thumbs.db
+dataset*/
+kvasir-dataset-v2/
+*.xlsx
+*.ipynb_checkpoints/

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klasifikasi Endoskopi Saluran Pencernaan (Kvasir-v2)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Klasifikasi Endoskopi Saluran Pencernaan</h1>
+        <p class="subtitle">
+          EfficientNetB0 · Dataset Kvasir-v2 · 3 Kelas + Reject Option (k-NN + Energy OOD) + Grad-CAM
+        </p>
+      </div>
+      <div id="backendStatus" class="status-pill checking">Memeriksa backend...</div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Panel Kiri: Upload & Status Threshold -->
+    <section class="card">
+      <h2>1. Unggah Gambar</h2>
+
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Area unggah gambar endoskopi">
+        <input
+          id="fileInput"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp,.jfif,image/jpeg,image/png,image/webp"
+          hidden
+        />
+        <p class="drop-title">Tarik & lepas gambar di sini</p>
+        <p class="drop-sub">atau klik untuk memilih file (JPG, PNG, WebP, JFIF · maks. 10 MB)</p>
+        <img id="previewImage" class="preview hidden" alt="Pratinjau gambar" />
+      </div>
+
+      <!-- Status / Kontrol Ambang Batas -->
+      <div class="thresholds">
+        <div id="oodModeCard" class="ood-mode-card hidden">
+          <div class="ood-mode-header">
+            <span class="ood-mode-dot" aria-hidden="true"></span>
+            <strong id="oodModeTitle">Mode OOD Terkalibrasi Aktif</strong>
+          </div>
+          <p class="ood-mode-desc">
+            Slider manual dinonaktifkan karena backend menggunakan deteksi OOD
+            terkalibrasi (k-NN Cosine + Energy Score).
+          </p>
+          <div id="oodConfigParams" class="ood-params"></div>
+        </div>
+
+        <div id="manualThresholds" class="manual-thresholds">
+          <p id="thresholdNotice" class="threshold-notice">
+            Menunggu status backend untuk menentukan mode ambang batas...
+          </p>
+
+          <label class="slider-group">
+            <span>Confidence Threshold: <strong id="confVal">0.65</strong></span>
+            <input id="confThreshold" type="range" min="0.30" max="0.99" step="0.01" value="0.65" disabled />
+          </label>
+
+          <label class="slider-group">
+            <span>Entropy Threshold: <strong id="entVal">0.70</strong></span>
+            <input id="entThreshold" type="range" min="0.10" max="1.05" step="0.01" value="0.70" disabled />
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="predictBtn" class="btn primary" disabled>Klasifikasikan</button>
+        <button id="resetBtn" class="btn ghost" disabled>Reset</button>
+      </div>
+
+      <p id="errorBox" class="error hidden" role="alert"></p>
+    </section>
+
+    <!-- Panel Kanan: Hasil -->
+    <section class="card">
+      <h2>2. Hasil Klasifikasi</h2>
+
+      <div id="resultPlaceholder" class="placeholder">
+        Unggah gambar lalu klik <strong>Klasifikasikan</strong>.
+      </div>
+
+      <div id="resultContent" class="hidden">
+        <div id="verdictBadge" class="verdict"></div>
+        <p id="resultMessage" class="message"></p>
+        <p id="invalidHint" class="invalid-hint hidden">
+          Pastikan file berupa citra endoskopi yang jelas, memiliki kontras visual
+          memadai, tidak gelap total/polos, dan beresolusi minimal 32×32 px.
+        </p>
+
+        <div id="metricsRow" class="metrics">
+          <div class="metric">
+            <span class="metric-label">Kelas Prediksi</span>
+            <span id="predClass" class="metric-value">-</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Confidence</span>
+            <span id="predConf" class="metric-value">-</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Entropy</span>
+            <span id="predEnt" class="metric-value">-</span>
+          </div>
+        </div>
+
+        <div id="oodScoresBox" class="ood-scores-box hidden"></div>
+
+        <div id="probSection" class="prob-section">
+          <h3>Distribusi Probabilitas</h3>
+          <p id="probNote" class="prob-note hidden"></p>
+          <div id="probBars" class="prob-bars"></div>
+        </div>
+
+        <div id="gradcamSection" class="gradcam-section hidden">
+          <h3>Grad-CAM (Area Fokus Model)</h3>
+          <img id="gradcamImage" class="gradcam-img" alt="Grad-CAM overlay" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>
+      Sistem ini merupakan prototipe pendukung keputusan (<em>second opinion</em>)
+      dan bukan alat diagnosis klinis final.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
