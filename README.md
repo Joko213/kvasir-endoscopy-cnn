@@ -279,8 +279,36 @@ kvasir-endoscopy-cnn/
 
 ## Lisensi dan Kredit Dataset
 
-Kode sumber dalam repositori ini dirilis di bawah lisensi **MIT** (tambahkan berkas `LICENSE` pada root repositori jika belum dibuat). Dataset citra endoskopi bersumber dari **Kvasir-v2** dan tetap tunduk pada ketentuan lisensi asli pembuat dataset.
+### Lisensi Kode Sumber vs. Artefak Turunan Dataset
+* **Kode sumber aplikasi** (`backend/`, `frontend/`, `Dockerfile`, dan skrip pendukung) dirilis di bawah lisensi **[MIT](LICENSE)**.
+* **Dataset dan artefak model turunan:** Lisensi MIT **tidak berlaku** untuk citra dataset Kvasir maupun artefak model yang diturunkan darinya (`backend/models/best_model_kvasir.keras` dan `backend/models/ood_detector.npz`). Repositori ini tidak mendistribusikan ulang citra mentah dataset, dan penggunaan artefak turunan tetap mengikuti batasan riset dan pendidikan (*non-commercial*) dari penyedia dataset.
 
+### Sumber, Asal Data, & Ketentuan Penggunaan (Kvasir / Kvasir-v2)
+Seluruh citra endoskopi bersumber dari ekosistem dataset **Kvasir** ([Simula Datasets — Kvasir](https://datasets.simula.no/kvasir/) | [ACM DL DOI](https://doi.org/10.1145/3083187.3083212)).
+
+* **Asal & Anotasi Medis:** Dikumpulkan di **Vestre Viken Health Trust (VV)**, Norwegia (4 rumah sakit, departemen gastroenterologi **Bærum Hospital**), serta dianotasi dan diverifikasi oleh dokter spesialis endoskopi dari VV dan **Cancer Registry of Norway (CRN)** (*Oslo University Hospital Trust*).
+* **Catatan Artefak Resmi:** Pembuat dataset mencatat bahwa sebagian kelas memuat kotak hijau *picture-in-picture* dari sistem pelacak elektromagnetik **ScopeGuide (Olympus Europe)** yang perlu ditangani secara hati-hati dalam tugas deteksi temuan endoskopi.
+* **Ketentuan Penggunaan (*Terms of Use*):** Penggunaan dataset Kvasir dibatasi **khusus untuk keperluan riset dan pendidikan**. Penggunaan di luar tujuan tersebut, termasuk **penggunaan komersial, dilarang tanpa izin tertulis sebelumnya** dari pemilik dataset, dan setiap dokumen/laporan yang menggunakan Kvasir wajib menyertakan referensi publikasi aslinya.
+* **Kontak Dataset Resmi:** `michael/paalh (at) simula (dot) no`
+
+### Sitasi Resmi (BibTeX)
+
+```bibtex
+@inproceedings{Pogorelov:2017:KMI:3083187.3083212,
+  author    = {Pogorelov, Konstantin and Randel, Kristin Ranheim and Griwodz, Carsten and Eskeland, Sigrun Losada and de Lange, Thomas and Johansen, Dag and Spampinato, Concetto and Dang-Nguyen, Duc-Tien and Lux, Mathias and Schmidt, Peter Thelin and Riegler, Michael and Halvorsen, P{\aa}l},
+  title     = {KVASIR: A Multi-Class Image Dataset for Computer Aided Gastrointestinal Disease Detection},
+  booktitle = {Proceedings of the 8th ACM on Multimedia Systems Conference},
+  series    = {MMSys '17},
+  year      = {2017},
+  isbn      = {978-1-4503-5002-0},
+  location  = {Taipei, Taiwan},
+  pages     = {164--169},
+  numpages  = {6},
+  doi       = {10.1145/3083187.3083212},
+  publisher = {ACM},
+  address   = {New York, NY, USA}
+}
+```
 ---
 
 ## Penulis
