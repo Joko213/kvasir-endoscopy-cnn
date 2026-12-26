@@ -27,6 +27,7 @@
   <a href="#dokumentasi-laporan">Dokumentasi</a> ·
   <a href="#panduan-instalasi">Panduan Instalasi</a> ·
   <a href="#struktur-direktori">Struktur Direktori</a> ·
+  <a href="#lisensi-dan-kredit-dataset">Lisensi dan Kredit</a> ·
   <a href="#penulis">Penulis</a>
 </p>
 
